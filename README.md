@@ -10,11 +10,9 @@ Proyek ini disusun sebagai kelengkapan tugas **Spesifikasi Kebutuhan Perangkat L
 
 ## Pratinjau Antarmuka (Screenshots)
 
-> *Catatan: Unggah gambar tangkapan layar ke folder `assets/img/` lalu sesuaikan nama file di bawah ini.*
-
-| Halaman Katalog & Beranda | Kalender Sewa & Checkout | Dashboard Administrator |
+| Halaman Beranda | Halaman Katalog | Kalender Sewa & Checkout |
 | :---: | :---: | :---: |
-| ![Katalog](assets/img/preview-katalog.png) | ![Kalender](assets/img/preview-kalender.png) | ![Admin](assets/img/preview-admin.png) |
+| ![Beranda](assets/img/preview-beranda.png) | ![Katalog](assets/img/preview-kalender.png) | ![Kalender](assets/img/preview-admin.png) |
 
 ---
 
