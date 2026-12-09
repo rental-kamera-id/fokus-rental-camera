@@ -1,4 +1,4 @@
-# Fokus Rental Camera — Sistem Penyewaan Kamera Online
+# Fokus Rental Camera - Sistem Penyewaan Kamera Online
 
 Aplikasi berbasis web yang dirancang untuk mendigitalisasi dan mengotomatisasi operasional penyewaan peralatan fotografi dan videografi (kamera, lensa, drone, tripod, lighting, dan aksesori pendukung). Sistem ini menggantikan pencatatan manual, mencegah pemesanan ganda (*double booking*) melalui penjadwalan *real-time*, serta mempermudah pelanggan memantau ketersediaan alat kapan saja.
 
