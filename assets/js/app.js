@@ -4,16 +4,30 @@
 
 // ---------- Helper & Utilitas ----------
 const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[c]));
 const rp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
 const pad = n => String(n).padStart(2, '0');
 const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
-const addD = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+const parse = s => {
+  const [y, m, d] = s.split('-').map(Number);
+  return new Date(y, m - 1, d);
+};
+const addD = (s, n) => {
+  const d = parse(s);
+  d.setDate(d.getDate() + n);
+  return iso(d);
+};
 const diff = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
-
-const MON = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-const fd = s => { const d = parse(s); return d.getDate() + ' ' + MON[d.getMonth()].slice(0, 3) + ' ' + d.getFullYear(); };
+const MON = [
+  'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+  'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+];
+const fd = s => {
+  const d = parse(s);
+  return d.getDate() + ' ' + MON[d.getMonth()].slice(0, 3) + ' ' + d.getFullYear();
+};
 const TODAY = iso(new Date());
 const KEY = 'fokus-rental-v1';
 
@@ -67,7 +81,6 @@ const BR = {
 function artSvg(i) {
   const c = BR[i.brand] || '#888';
   const SH = '<ellipse cx="100" cy="132" rx="62" ry="7" fill="url(#gShadow)"/>';
-
   if (i.cat === 'Kamera') {
     const b = i.brand === 'Fujifilm' ? 'url(#gBodyL)' : 'url(#gBody)';
     return `${SH}<path d="M34 64q0-14 14-14h104q14 0 14 14v42q0 12-12 12H46q-12 0-12-12z" fill="${b}"/>
@@ -122,7 +135,6 @@ function art(i) {
   const v = `<svg class="art" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(i.name)}">${artSvg(i)}</svg>`;
   return TRY_PHOTOS ? v + `<img class="ph" src="assets/img/${i.id}.jpg" alt="" loading="lazy" onerror="this.remove()">` : v;
 }
-
 const ico = c => `<svg viewBox="0 0 64 64" aria-hidden="true">${ICO[c] || ICO.Aksesori}</svg>`;
 
 // ---------- Data Awal & Penyimpanan Lokal ----------
@@ -184,13 +196,12 @@ function seed() {
     guarantee: { type: 'KTP asli', detail: 'NIK 6272••••••••0001', deposit: 1500000 }
   });
   mk('rina@mail.com', 'siap-diambil', [mkLine(it(8), addD(TODAY, 3), addD(TODAY, 5))]);
-
   const o3 = mk('rina@mail.com', 'selesai', [mkLine(it(5), addD(TODAY, -12), addD(TODAY, -10))], {
     guarantee: { type: 'Motor', detail: 'KH 1234 AB (STNK dan kunci)', deposit: 1500000 }
   });
   o3.returned = computeReturn(o3, addD(TODAY, -9), ['ringan'], 'Ada goresan kecil pada hood.');
-
   mk('dimas@mail.com', 'menunggu-verifikasi', [mkLine(it(2), addD(TODAY, 1), addD(TODAY, 4))]);
+
   return S;
 }
 
@@ -201,7 +212,16 @@ function newId(S) {
   return 'FR-' + String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1) + '-' + String(S.seq).padStart(3, '0');
 }
 function mkLine(it, start, end) {
-  return { itemId: it.id, name: it.name, price: it.price, deposit: it.deposit, value: it.value, start, end, days: diff(start, end) + 1 };
+  return {
+    itemId: it.id,
+    name: it.name,
+    price: it.price,
+    deposit: it.deposit,
+    value: it.value,
+    start,
+    end,
+    days: diff(start, end) + 1
+  };
 }
 function totals(lines) {
   return {
@@ -326,9 +346,7 @@ function hdr(r) {
           <a class="btn sm" href="#keranjang">
             Keranjang${n ? `<span class="badge">${n}</span>` : ''}${n ? `<span class="mono small" style="margin-left:8px">${rp(tot)}</span>` : ''}
           </a>
-          ${u
-            ? `<span class="small muted">${esc(u.name.split(' ')[0])}</span><button class="btn sm" data-act="logout">Keluar</button>`
-            : `<a class="btn sm" href="#masuk">Masuk</a><a class="btn sm pri" href="#daftar">Daftar</a>`}
+          ${u ? `<span class="small muted">${esc(u.name.split(' ')[0])}</span><button class="btn sm" data-act="logout">Keluar</button>` : `<a class="btn sm" href="#masuk">Masuk</a><a class="btn sm pri" href="#daftar">Daftar</a>`}
         </div>
       </div>
     </div>
@@ -406,7 +424,6 @@ const SLIDES = [
   { item: 8, cat: 'Drone', eb: 'DRONE', a: 'Sudut Pandang', b: 'Dari Atas Langit' },
   { item: 5, cat: 'Lensa', eb: 'LENSA', a: 'Detail Tajam', b: 'Di Setiap Bidikan' }
 ];
-
 const minP = c => {
   const l = S.items.filter(i => i.cat === c).map(i => i.price);
   return l.length ? Math.min(...l) : 0;
@@ -459,21 +476,19 @@ function vDeals() {
       </div>
       <div class="dbox">
         <div class="dsc" id="dsc">
-          ${l.length
-            ? l.map(i => {
-                const u = used(i.id, TODAY);
-                return `
-                  <a class="dc" href="#produk-${i.id}">
-                    ${left(i, TODAY) === 1 ? '<span class="bdg">Sisa 1 unit</span>' : '<span class="bdg" style="background:var(--ok)">Tersedia</span>'}
-                    <span class="label">${i.cat}</span>
-                    <h3>${esc(i.name)}</h3>
-                    <div class="media">${art(i)}</div>
-                    <span class="pr">${rp(i.price)}<span class="muted small"> /hari</span></span>
-                    <div class="bar"><i style="width:${Math.round((u / i.stock) * 100)}%"></i></div>
-                    <span class="small muted">Terpakai hari ini <b>${u}/${i.stock}</b></span>
-                  </a>`;
-              }).join('')
-            : '<div class="empty" style="flex:1;border:0">Semua alat sedang disewa hari ini. Cek tanggal lain di kalender.</div>'}
+          ${l.length ? l.map(i => {
+            const u = used(i.id, TODAY);
+            return `
+              <a class="dc" href="#produk-${i.id}">
+                ${left(i, TODAY) === 1 ? '<span class="bdg">Sisa 1 unit</span>' : '<span class="bdg" style="background:var(--ok)">Tersedia</span>'}
+                <span class="label">${i.cat}</span>
+                <h3>${esc(i.name)}</h3>
+                <div class="media">${art(i)}</div>
+                <span class="pr">${rp(i.price)}<span class="muted small"> /hari</span></span>
+                <div class="bar"><i style="width:${Math.round((u / i.stock) * 100)}%"></i></div>
+                <span class="small muted">Terpakai hari ini <b>${u}/${i.stock}</b></span>
+              </a>`;
+          }).join('') : '<div class="empty" style="flex:1;border:0">Semua alat sedang disewa hari ini. Cek tanggal lain di kalender.</div>'}
         </div>
       </div>
     </section>`;
@@ -492,25 +507,23 @@ function vTr() {
         <button class="ttab" data-act="allcat">Lihat semua</button>
       </div>
     </div>
-    ${f
-      ? `<div class="tr">
-          <a class="tf ${rest.length >= 4 ? 'mid' : ''}" href="#produk-${f.id}">
-            <span class="label">${f.cat} · ${esc(f.brand)}</span>
-            <div class="media">${art(f)}</div>
-            <h3>${esc(f.name)}</h3>
-            <span class="small muted">${esc(f.specs.slice(0, 2).join(' · '))}</span>
-            <span class="pr" style="font-size:1.2rem">${rp(f.price)}<span class="muted small"> /hari</span></span>
-            <span class="btn pri sm">Lihat detail</span>
-          </a>
-          ${rest.map(i => `
-            <a class="tc" href="#produk-${i.id}">
-              <span class="label">${i.cat}</span>
-              <h3>${esc(i.name)}</h3>
-              <div class="media">${art(i)}</div>
-              <span class="pr">${rp(i.price)}<span class="muted small"> /hari</span></span>
-            </a>`).join('')}
-        </div>`
-      : '<div class="empty">Belum ada alat di kategori ini.</div>'}`;
+    ${f ? `<div class="tr">
+      <a class="tf ${rest.length >= 4 ? 'mid' : ''}" href="#produk-${f.id}">
+        <span class="label">${f.cat} · ${esc(f.brand)}</span>
+        <div class="media">${art(f)}</div>
+        <h3>${esc(f.name)}</h3>
+        <span class="small muted">${esc(f.specs.slice(0, 2).join(' · '))}</span>
+        <span class="pr" style="font-size:1.2rem">${rp(f.price)}<span class="muted small"> /hari</span></span>
+        <span class="btn pri sm">Lihat detail</span>
+      </a>
+      ${rest.map(i => `
+        <a class="tc" href="#produk-${i.id}">
+          <span class="label">${i.cat}</span>
+          <h3>${esc(i.name)}</h3>
+          <div class="media">${art(i)}</div>
+          <span class="pr">${rp(i.price)}<span class="muted small"> /hari</span></span>
+        </a>`).join('')}
+    </div>` : '<div class="empty">Belum ada alat di kategori ini.</div>'}`;
 }
 function renderTr() {
   const b = $('#trbox');
@@ -552,9 +565,7 @@ function vCatalog() {
         ${svg(I_SHOP)}
       </div>
     </div>
-
     ${vDeals()}
-
     <div class="promos w">
       <div class="promo">
         <div>
@@ -582,9 +593,7 @@ function vCatalog() {
         </div>
       </div>
     </div>
-
     <section id="trbox"></section>
-
     <section class="bb" id="ketentuan">
       <div>
         <span class="label">Ketentuan sewa</span>
@@ -593,7 +602,6 @@ function vCatalog() {
       </div>
       <div class="art">${svg(ICO.Kamera)}${svg(ICO.Lensa)}${svg(ICO.Drone)}</div>
     </section>
-
     <section id="daftar-alat">
       <div class="sec-h"><h2>Semua alat</h2></div>
       <div class="filters">
@@ -628,26 +636,23 @@ function renderGrid() {
     (!q || (i.name + ' ' + i.brand + ' ' + i.cat + ' ' + i.specs.join(' ')).toLowerCase().includes(q))
   );
   l.sort((a, b) => f.sort === 'murah' ? a.price - b.price : f.sort === 'mahal' ? b.price - a.price : a.name.localeCompare(b.name));
-
   $('#count').textContent = l.length + ' alat ditemukan';
-  $('#grid').innerHTML = l.length
-    ? l.map(i => {
-        const av = left(i, TODAY);
-        return `
-          <a class="card" href="#produk-${i.id}">
-            <div class="media">${art(i)}</div>
-            <div class="body">
-              <span class="label">${i.cat} · ${esc(i.brand)}</span>
-              <h3>${esc(i.name)}</h3>
-              <span class="small muted">${esc(i.specs.slice(0, 2).join(' · '))}</span>
-              <div class="row">
-                <span class="price">${rp(i.price)}<span class="muted small"> /hari</span></span>
-                <span class="pill ${av > 0 ? 'ok' : 'warn'}">${av > 0 ? 'Tersedia hari ini' : 'Sedang disewa'}</span>
-              </div>
-            </div>
-          </a>`;
-      }).join('')
-    : `<div class="empty" style="grid-column:1/-1">Alat dengan kata kunci atau filter tersebut belum tersedia. Coba kata kunci lain atau pilih Semua.</div>`;
+  $('#grid').innerHTML = l.length ? l.map(i => {
+    const av = left(i, TODAY);
+    return `
+      <a class="card" href="#produk-${i.id}">
+        <div class="media">${art(i)}</div>
+        <div class="body">
+          <span class="label">${i.cat} · ${esc(i.brand)}</span>
+          <h3>${esc(i.name)}</h3>
+          <span class="small muted">${esc(i.specs.slice(0, 2).join(' · '))}</span>
+          <div class="row">
+            <span class="price">${rp(i.price)}<span class="muted small"> /hari</span></span>
+            <span class="pill ${av > 0 ? 'ok' : 'warn'}">${av > 0 ? 'Tersedia hari ini' : 'Sedang disewa'}</span>
+          </div>
+        </div>
+      </a>`;
+  }).join('') : `<div class="empty" style="grid-column:1/-1">Alat dengan kata kunci atau filter tersebut belum tersedia. Coba kata kunci lain atau pilih Semua.</div>`;
 }
 
 // ---------- Detail Produk & Kalender Booking ----------
@@ -717,7 +722,6 @@ function renderBooking() {
     if (s === TODAY) c += ' today';
     if (start && (s === start || s === end)) c += ' sel';
     else if (start && end && s > start && s < end) c += ' in';
-
     cells += `<button class="${c}" ${dis ? 'disabled' : ''} data-act="day" data-d="${s}" aria-label="${fd(s)}${rem <= 0 ? ', penuh' : ''}">${d}${!dis && it.stock > 1 ? `<small>${rem}</small>` : ''}</button>`;
   }
 
@@ -764,7 +768,6 @@ function pickDay(d) {
   const it = S.items.find(i => i.id === id);
   const s = ui.sel;
   ui.calMsg = '';
-
   if (!s.start || s.end) {
     s.start = d;
     s.end = null;
@@ -790,7 +793,6 @@ function vCart() {
   const t = totals(c);
   const minStart = c.map(l => l.start).sort()[0];
   if (!ui.pickDate || ui.pickDate > minStart || ui.pickDate < TODAY) ui.pickDate = minStart;
-
   const times = [];
   for (let h = 9; h <= 19; h++) times.push(pad(h) + ':00');
   const u = me();
@@ -838,9 +840,7 @@ function vCart() {
           <div class="tot"><span>Bayar online sekarang</span><span class="mono">${rp(t.sewa)}</span></div>
           <div class="small muted"><span>Deposit, dibayar di toko</span><span class="mono">${rp(t.dep)}</span></div>
         </div>
-        ${u
-          ? `<button class="btn pri" style="width:100%;margin-top:14px" data-act="checkout">Buat pesanan</button>`
-          : `<div class="msg info">Masuk atau daftar dulu untuk membuat pesanan.</div><a class="btn pri" style="width:100%;margin-top:10px" href="#masuk" data-act="needlogin">Masuk untuk memesan</a>`}
+        ${u ? `<button class="btn pri" style="width:100%;margin-top:14px" data-act="checkout">Buat pesanan</button>` : `<div class="msg info">Masuk atau daftar dulu untuk membuat pesanan.</div><a class="btn pri" style="width:100%;margin-top:10px" href="#masuk" data-act="needlogin">Masuk untuk memesan</a>`}
         <div class="msg" id="cartmsg" hidden></div>
       </div>
     </div>`;
@@ -851,7 +851,6 @@ function checkout() {
   if (!u) return;
   const lines = S.cart.slice();
   const box = $('#cartmsg');
-
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i];
     const it = S.items.find(x => x.id === l.itemId);
@@ -864,7 +863,6 @@ function checkout() {
       return;
     }
   }
-
   const t = totals(lines);
   const o = {
     id: newId(S),
@@ -934,7 +932,6 @@ function stepper(o) {
   if (idx === undefined) return '';
   return `<ol class="steps">${labels.map((l, i) => `<li class="${i < idx ? 'done' : i === idx ? 'cur' : ''}">${l}</li>`).join('')}</ol>`;
 }
-
 function fineTable(r) {
   return `
     <div class="tw">
@@ -961,7 +958,6 @@ function fineTable(r) {
     </div>
     ${r.notes ? `<p class="small muted" style="margin-top:8px">Catatan inspeksi: ${esc(r.notes)}</p>` : ''}`;
 }
-
 function vOrders() {
   const u = me();
   if (!u) return `<div class="auth panel"><h2>Masuk untuk melihat pesanan</h2><p class="muted" style="margin:8px 0 14px">Pesanan, status pembayaran, dan rincian denda tampil setelah Anda masuk.</p><a class="btn pri" href="#masuk" data-act="needlogin">Masuk</a></div>`;
@@ -990,14 +986,11 @@ function vOrders() {
         } else if (o.status === 'disewa') {
           const late = Math.max(0, ...o.lines.map(l => diff(l.end, TODAY)));
           const est = o.lines.reduce((a, l) => a + Math.round(l.price * LATE * Math.max(0, diff(l.end, TODAY))), 0);
-          extra = late
-            ? `<div class="msg bad"><b>Terlambat ${late} hari.</b> Denda berjalan saat ini <b class="mono">${rp(est)}</b> dan terus bertambah. Segera kembalikan alat ke toko.</div>`
-            : `<div class="msg info">Kembalikan alat paling lambat pada ${fd(o.lines.map(l => l.end).sort().pop())}.</div>`;
+          extra = late ? `<div class="msg bad"><b>Terlambat ${late} hari.</b> Denda berjalan saat ini <b class="mono">${rp(est)}</b> dan terus bertambah. Segera kembalikan alat ke toko.</div>` : `<div class="msg info">Kembalikan alat paling lambat pada ${fd(o.lines.map(l => l.end).sort().pop())}.</div>`;
           if (o.guarantee) extra += `<p class="small muted" style="margin-top:8px">Jaminan tercatat: ${esc(o.guarantee.type)} (${esc(o.guarantee.detail)}), deposit ${rp(o.guarantee.deposit)}.</p>`;
         } else if (o.status === 'selesai' && o.returned) {
           extra = `<h3 style="margin:4px 0 8px">Rincian denda</h3>${fineTable(o.returned)}`;
         }
-
         return `
           <div class="panel stack">
             <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
@@ -1023,7 +1016,6 @@ function vOrders() {
 function userOf(e) {
   return S.users.find(u => u.email === e) || { name: e };
 }
-
 function vAdmin() {
   const u = me();
   if (!u || u.role !== 'admin') return `<div class="auth panel"><h2>Halaman admin</h2><p class="muted" style="margin:8px 0 14px">Hanya admin yang dapat membuka halaman ini.</p><a class="btn pri" href="#masuk" data-act="needlogin">Masuk sebagai admin</a></div>`;
@@ -1038,7 +1030,10 @@ function vAdmin() {
   ];
 
   return `
-    <h1 style="font-size:1.8rem;margin-bottom:16px">Panel admin</h1>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+      <h1 style="font-size:1.8rem;margin:0">Panel admin</h1>
+      <button class="btn sm bad" data-act="resetdemo">Reset data demo</button>
+    </div>
     <div class="kpis">
       <div><span class="label">Menunggu verifikasi</span><b>${cnt('menunggu-verifikasi')}</b></div>
       <div><span class="label">Siap diambil</span><b>${cnt('siap-diambil')}</b></div>
@@ -1071,7 +1066,6 @@ function aOrders() {
         </tbody>
       </table>
     </div>`;
-
   const orders = `
     <h2 style="margin:26px 0 10px">Semua pesanan</h2>
     <div class="tw">
@@ -1089,40 +1083,33 @@ function aOrders() {
         </tbody>
       </table>
     </div>`;
-
   return sched + orders;
 }
 
 function aVerify() {
   const w = S.orders.filter(o => o.status === 'menunggu-verifikasi');
   const r = S.orders.filter(o => o.status === 'siap-diambil');
-
   return `
     <h2 style="margin-bottom:10px">Verifikasi pembayaran</h2>
-    ${w.length
-      ? `<div class="stack">${w.map(o => `
-          <div class="panel" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
-            <div><b class="mono">${o.id}</b> · ${esc(userOf(o.userEmail).name)}<div class="small muted">${PAYM[o.method]} · ${o.payRef} · <span class="mono">${rp(o.sewaTotal)}</span></div></div>
-            <div style="display:flex;gap:8px">
-              <button class="btn pri sm" data-act="verify" data-id="${o.id}">Verifikasi lunas</button>
-              <button class="btn bad sm" data-act="reject" data-id="${o.id}">Tolak</button>
-            </div>
-          </div>`).join('')}</div>`
-      : '<div class="empty">Tidak ada pembayaran yang menunggu verifikasi.</div>'}
-
+    ${w.length ? `<div class="stack">${w.map(o => `
+      <div class="panel" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+        <div><b class="mono">${o.id}</b> · ${esc(userOf(o.userEmail).name)}<div class="small muted">${PAYM[o.method]} · ${o.payRef} · <span class="mono">${rp(o.sewaTotal)}</span></div></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn pri sm" data-act="verify" data-id="${o.id}">Verifikasi lunas</button>
+          <button class="btn bad sm" data-act="reject" data-id="${o.id}">Tolak</button>
+        </div>
+      </div>`).join('')}</div>` : '<div class="empty">Tidak ada pembayaran yang menunggu verifikasi.</div>'}
     <h2 style="margin:26px 0 10px">Pengambilan dan jaminan fisik</h2>
-    ${r.length
-      ? `<div class="stack">${r.map(o => `
-          <form class="panel form" data-form="handover" data-id="${o.id}">
-            <div><b class="mono">${o.id}</b> · ${esc(userOf(o.userEmail).name)}<div class="small muted">Ambil ${fd(o.pickupDate)}, ${o.pickupTime} · ${o.lines.map(l => esc(l.name)).join(', ')}</div></div>
-            <div class="two">
-              <label class="f">Jenis jaminan<select name="gt"><option>KTP asli</option><option>Paspor</option><option>Motor (STNK dan kunci)</option></select></label>
-              <label class="f">Nomor identitas atau plat<input name="gd" required placeholder="NIK, nomor paspor, atau plat"></label>
-            </div>
-            <label class="f">Deposit diterima (Rp)<input name="dep" type="number" min="0" value="${o.depositTotal}" required></label>
-            <button class="btn pri">Catat jaminan dan serahkan alat</button>
-          </form>`).join('')}</div>`
-      : '<div class="empty">Tidak ada pesanan yang siap diambil.</div>'}`;
+    ${r.length ? `<div class="stack">${r.map(o => `
+      <form class="panel form" data-form="handover" data-id="${o.id}">
+        <div><b class="mono">${o.id}</b> · ${esc(userOf(o.userEmail).name)}<div class="small muted">Ambil ${fd(o.pickupDate)}, ${o.pickupTime} · ${o.lines.map(l => esc(l.name)).join(', ')}</div></div>
+        <div class="two">
+          <label class="f">Jenis jaminan<select name="gt"><option>KTP asli</option><option>Paspor</option><option>Motor (STNK dan kunci)</option></select></label>
+          <label class="f">Nomor identitas atau plat<input name="gd" required placeholder="NIK, nomor paspor, atau plat"></label>
+        </div>
+        <label class="f">Deposit diterima (Rp)<input name="dep" type="number" min="0" value="${o.depositTotal}" required></label>
+        <button class="btn pri">Catat jaminan dan serahkan alat</button>
+      </form>`).join('')}</div>` : '<div class="empty">Tidak ada pesanan yang siap diambil.</div>'}`;
 }
 
 function aReturn() {
@@ -1267,6 +1254,7 @@ document.addEventListener('click', e => {
   } else if (a === 'addcart') {
     const it = S.items.find(i => i.id === +id);
     const { start, end } = ui.sel;
+    if (!it || !start || !end) return;
     const bad = firstFull(it, start, end, S.cart);
     if (bad) {
       ui.calMsg = 'Tanggal ' + fd(bad) + ' sudah penuh.';
@@ -1352,6 +1340,13 @@ document.addEventListener('click', e => {
     S.users.find(x => x.email === id).pass = 'rental123';
     save();
     toast('Kata sandi direset menjadi rental123');
+  } else if (a === 'resetdemo') {
+    if (!confirm('Kembalikan seluruh data pesanan, stok, dan akun ke kondisi awal demo?')) return;
+    localStorage.removeItem(KEY);
+    S = seed();
+    save();
+    toast('Data demo berhasil dikembalikan ke awal');
+    go('katalog');
   }
 });
 
@@ -1390,6 +1385,7 @@ document.addEventListener('submit', e => {
     go('katalog');
     return;
   }
+
   if (k === 'login') {
     const u = S.users.find(x => x.email === $('#em').value.trim().toLowerCase() && x.pass === $('#pw').value);
     if (!u) return authErr('Email atau kata sandi salah.');
@@ -1449,5 +1445,4 @@ setInterval(() => {
   const c = $('#cd');
   if (c) c.innerHTML = cdHTML();
 }, 1000);
-
 render();
