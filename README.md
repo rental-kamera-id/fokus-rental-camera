@@ -12,7 +12,7 @@ Proyek ini disusun sebagai kelengkapan tugas **Spesifikasi Kebutuhan Perangkat L
 
 | Halaman Beranda | Halaman Katalog | Kalender Sewa & Checkout |
 | :---: | :---: | :---: |
-| ![Beranda](assets/img/preview-beranda.png) | ![Katalog](assets/img/preview-kalender.png) | ![Kalender](assets/img/preview-admin.png) |
+| ![Beranda](assets/img/preview-beranda.jpeg) | ![Katalog](assets/img/preview-katalog.jpeg) | ![Kalender](assets/img/preview-kalender.jpeg) |
 
 ---
 
