@@ -1,6 +1,6 @@
 # Dokumentasi Perancangan & Pengujian Perangkat Lunak
 
-Folder ini berisi dokumen rekayasa perangkat lunak untuk proyek **Fokus Rental Camera — Sistem Penyewaan Kamera Online**, yang disusun oleh **Kelompok 2** pada mata kuliah **Perencanaan Strategis dan Rekayasa Sistem / Spesifikasi Kebutuhan Perangkat Lunak (SKPL)**, Program Studi Sistem Informasi, Universitas Darwan Ali (UNDA).
+Folder ini berisi dokumen rekayasa perangkat lunak untuk proyek **Fokus Rental Camera - Sistem Penyewaan Kamera Online**, yang disusun oleh **Kelompok 2** pada mata kuliah **Perencanaan Strategis dan Rekayasa Sistem / Spesifikasi Kebutuhan Perangkat Lunak (SKPL)**, Program Studi Sistem Informasi, Universitas Darwan Ali (UNDA).
 
 ## Daftar Dokumen
 
