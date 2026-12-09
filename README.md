@@ -39,12 +39,11 @@ Proyek ini disusun sebagai kelengkapan tugas **Spesifikasi Kebutuhan Perangkat L
 Aplikasi ini berjalan sebagai prototipe statis berbasis browser (`localStorage`), sehingga seluruh data transaksi tersimpan secara lokal pada perangkat masing-masing dan metode pembayaran bersifat simulasi.
 
 ### Kredensial Akun Pengujian
-*(Sesuaikan email dan kata sandi berikut dengan data default yang tertanam di `assets/js/app.js`)*
 
 | Peran | Email / Username | Kata Sandi |
 | :--- | :--- | :--- |
-| **Administrator** | `admin@fokusrental.id` | `admin123` |
-| **Penyewa (Demo)** | `penyewa@gmail.com` | `penyewa123` |
+| **Administrator** | `admin@fokus.id` | `admin123` |
+| **Penyewa (Demo)** | `rina@mail.com` | `rina123` |
 
 ### Cara Menjalankan Secara Lokal
 1. Clone repositori ini:
