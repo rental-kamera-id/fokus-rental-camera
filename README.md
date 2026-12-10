@@ -10,10 +10,13 @@ Proyek ini disusun sebagai kelengkapan tugas **Spesifikasi Kebutuhan Perangkat L
 
 ## Pratinjau Antarmuka (Screenshots)
 
-| Halaman Beranda | Halaman Katalog | Kalender Sewa & Checkout |
-| :---: | :---: | :---: |
-| ![Beranda](assets/img/preview-beranda.jpeg) | ![Katalog](assets/img/preview-katalog.jpeg) | ![Kalender](assets/img/preview-kalender.jpeg) |
+| Halaman Beranda | Halaman Katalog |
+| :---: | :---: |
+| ![Beranda](assets/img/preview-beranda.jpeg) | ![Katalog](assets/img/preview-katalog.jpeg) |
 
+| Kalender Sewa & Checkout | Panel Administrator |
+| :---: | :---: |
+| ![Kalender](assets/img/preview-kalender.jpeg) | ![Admin](assets/img/panel-admin.jpeg) |
 ---
 
 ## Fitur Utama
